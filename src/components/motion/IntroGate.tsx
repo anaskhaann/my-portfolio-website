@@ -2,9 +2,24 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
-import { AppleHelloEffectHindi } from "@/components/apple-hello-effect-hindi";
 
 const READINESS_TIMEOUT_MS = 400;
+
+// The original loader's greetings, in order. Full cycle sets the pace:
+// 8 × STEP_MS + END_PAUSE_MS, so the intro always plays out completely.
+const GREETINGS = [
+  "Hello", // English
+  "آداب", // Urdu
+  "Привет", // Russian
+  "مرحبًا", // Arabic
+  "Hola", // Spanish
+  "हेलो", // Hindi
+  "Bonjour", // French
+  "Ciao", // Italian
+];
+const STEP_MS = 250;
+const END_PAUSE_MS = 300;
+const EXIT_MS = 600;
 
 function timeout(ms: number): Promise<void> {
   const { promise, resolve } = Promise.withResolvers<void>();
@@ -37,51 +52,80 @@ export default function IntroGate({
   imageSelector = "[data-intro-image]",
 }: IntroGateProps) {
   const [showIntro, setShowIntro] = useState(false);
+  const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [gone, setGone] = useState(false);
 
+  // Honest gating: the overlay mounts on load and only starts its exit
+  // once the full greeting cycle has played AND the page is ready
+  // (fonts + hero image, with a timeout cap). Reduced-motion users
+  // skip it entirely. (Client-side navigation doesn't remount the
+  // layout, so this fires only on real loads.)
   useEffect(() => {
     let cancelled = false;
 
-    // Play on every full page load: sessionStorage survives a hard refresh
-    // in the same tab, so gating on it meant the intro never replayed.
-    // (Client-side navigation doesn't remount the layout, so this still
-    // fires only on real loads.) Reduced-motion users skip it entirely.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReady(true);
+      setGone(true);
       return;
     }
 
     setShowIntro(true);
     waitForReadiness(imageSelector).then(() => {
-      if (cancelled) return;
-      setReady(true);
+      if (!cancelled) setReady(true);
     });
-
 
     return () => {
       cancelled = true;
     };
   }, [imageSelector]);
 
+  useEffect(() => {
+    if (!showIntro || leaving || index >= GREETINGS.length - 1) return;
+    const t = setTimeout(() => setIndex((i) => i + 1), STEP_MS);
+    return () => clearTimeout(t);
+  }, [showIntro, leaving, index]);
+
+  useEffect(() => {
+    if (!showIntro || leaving || index < GREETINGS.length - 1 || !ready) {
+      return;
+    }
+    const t = setTimeout(() => setLeaving(true), END_PAUSE_MS);
+    return () => clearTimeout(t);
+  }, [showIntro, leaving, index, ready]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => setGone(true), EXIT_MS + 100);
+    return () => clearTimeout(t);
+  }, [leaving]);
+
   return (
     <>
-      <AnimatePresence>
-        {showIntro && !ready ? (
-          <motion.div
-            role="status"
-            aria-label="Loading portfolio"
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-background"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <AppleHelloEffectHindi
-              durationScale={0.12}
-              className="h-16 w-auto text-foreground"
-            />
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {showIntro && !gone ? (
+        <motion.div
+          role="status"
+          aria-label="Loading portfolio"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-background"
+          initial={{ y: "0%" }}
+          animate={leaving ? { y: "-100%" } : { y: "0%" }}
+          transition={{ duration: EXIT_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
+        >
+          <div className="flex items-center text-5xl font-bold text-foreground md:text-6xl">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={index}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.2 }}
+              >
+                {GREETINGS[index]}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+      ) : null}
       {children}
     </>
   );
