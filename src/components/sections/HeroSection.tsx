@@ -4,6 +4,7 @@ import { profile } from "@/content/profile";
 import Reveal from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { CopyButton } from "@/components/copy-button";
+import RoleRotator from "@/components/motion/RoleRotator";
 
 export default function HeroSection() {
   return (
@@ -18,7 +19,7 @@ export default function HeroSection() {
                 </span>
               </h1>
               <div className="flex items-center justify-start text-lg sm:text-xl lg:text-2xl xl:text-2xl">
-                <span className="text-foreground">{siteConfig.role}</span>
+                <RoleRotator roles={siteConfig.role} />
               </div>
             </Reveal>
           </div>

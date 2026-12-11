@@ -22,12 +22,12 @@ const atkinson = Atkinson_Hyperlegible({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
+    default: `${siteConfig.name} — ${siteConfig.role[0]}`,
     template: "%s — Mohd Anas",
   },
   description: siteConfig.description,
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    title: `${siteConfig.name} — ${siteConfig.role[0]}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    title: `${siteConfig.name} — ${siteConfig.role[0]}`,
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
@@ -73,7 +73,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.name,
-  jobTitle: siteConfig.role,
+  jobTitle: siteConfig.role[0],
   url: siteConfig.url,
   email: siteConfig.email,
   image: `${siteConfig.url}/assets/pfp.webp`,

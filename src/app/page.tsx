@@ -9,7 +9,7 @@ import { routeMetadata } from "@/lib/seo";
 
 export const metadata = routeMetadata(
   "/",
-  `${siteConfig.name} — ${siteConfig.role}`,
+  `${siteConfig.name} — ${siteConfig.role[0]}`,
   siteConfig.description,
 );
 

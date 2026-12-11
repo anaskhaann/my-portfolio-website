@@ -24,7 +24,7 @@ export default function OgImage() {
       >
         <div>{siteConfig.name}</div>
         <div style={{ fontSize: 32, fontWeight: 400, opacity: 0.7 }}>
-          {siteConfig.role}
+          {siteConfig.role[0]}
         </div>
       </div>
     ),

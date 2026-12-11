@@ -31,7 +31,7 @@ export default function SiteFooter() {
           })}
         </div>
         <p className="text-base text-muted-foreground">
-          © 2025 Anas. Crafted with care. Last updated Sept 2025.
+          © 2026 Anas. Crafted with care. Last updated Dec 2026.
         </p>
       </div>
     </footer>

@@ -45,7 +45,7 @@ export interface Social {
 
 export interface SiteConfig {
   name: string;
-  role: string;
+  role: string[];
   url: string;
   description: string;
   email: string;
