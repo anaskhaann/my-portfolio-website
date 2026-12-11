@@ -1,0 +1,24 @@
+# Mohd Anas
+
+> AI/ML Engineer and Data Scientist building intelligent, scalable software — machine learning, data science, and full-stack web development. This file follows the llms.txt convention: a curated, LLM-readable summary of this portfolio.
+
+## About
+
+- [About](https://anaskhaann.vercel.app/about): background, skills, and tools
+- [Experience & Education](https://anaskhaann.vercel.app/experience): work history (Front End Developer Intern at Farsoft Infotech; ML & Data Science Intern at PHN Technology) and education (B.E. in Artificial Intelligence and Data Science, RCOE Mumbai, 2021–2025)
+
+## Projects
+
+- [AI Chatbot for MySQL Databases](https://github.com/anaskhaann/Chat-with-Database-SQL): natural-language querying over MySQL databases
+- [Chat Tube](https://github.com/anaskhaann/chat_tube): chat interface over video content
+- [Personal Portfolio](https://github.com/anaskhaann/my-portfolio-website): this site — Next.js, TypeScript, Tailwind CSS
+- [Mini Splunk](https://github.com/anaskhaann/mini-splunk): log search and analytics
+- [Gesture Based Presentation Controller](https://github.com/anaskhaann/Gesture-Based-Presentation): computer-vision driven slide control
+- [Web Automation With Selenium](https://github.com/anaskhaann/Web-Automation-With-Selenium): browser automation with Selenium
+- [Full Stack Web App](https://github.com/anaskhaann/Pinterest-Clone): Pinterest-style full-stack clone
+
+## Elsewhere
+
+- [GitHub](https://github.com/anaskhaann)
+- [LinkedIn](https://www.linkedin.com/in/kanas/)
+- Email: anaskhaann.work@gmail.com
