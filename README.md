@@ -4,7 +4,7 @@
 
 Welcome to my personal portfolio — a fast, accessible, content-driven site showcasing my projects, experience, and skills.
 
-**Live:** [anaskhaann.vercel.app](https://anaskhaann.vercel.app/)
+**Live:** [anas.is-a.dev](https://anas.is-a.dev/)
 
 ---
 
