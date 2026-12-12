@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { profile } from "@/content/profile";
 import Reveal from "@/components/motion/Reveal";
-import { Badge } from "@/components/ui/badge";
-import { CopyButton } from "@/components/copy-button";
 import RoleRotator from "@/components/motion/RoleRotator";
 
 const heroSocialOrder = ["GitHub", "LinkedIn", "Email"];
@@ -63,17 +60,6 @@ export default function HeroSection() {
                 </a>
               );
             })}
-            <CopyButton
-              text={siteConfig.email}
-              size="sm"
-              aria-label="Copy email"
-              className="h-7 px-2 text-xs"
-            >
-              Copy email
-            </CopyButton>
-            {profile.availability.toLowerCase() !== "unavailable" && (
-              <Badge variant="secondary">{profile.availability}</Badge>
-            )}
           </div>
         </Reveal>
       </div>

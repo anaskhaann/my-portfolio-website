@@ -56,6 +56,4 @@ export interface SiteConfig {
 
 export interface Profile {
   bio: string[];
-  availability: string;
-  currentRole: string;
 }

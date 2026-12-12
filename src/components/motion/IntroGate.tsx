@@ -111,7 +111,7 @@ export default function IntroGate({
           animate={leaving ? { y: "-100%" } : { y: "0%" }}
           transition={{ duration: EXIT_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="relative flex h-[1.2em] items-center justify-center overflow-hidden text-center text-5xl font-bold text-foreground md:text-6xl">
+          <div className="relative flex h-[1.2em] w-full items-center justify-center overflow-hidden text-center text-5xl font-bold text-foreground md:text-6xl">
             <AnimatePresence initial={false}>
               <motion.p
                 key={index}

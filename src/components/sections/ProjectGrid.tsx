@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/types";
 import Reveal from "@/components/motion/Reveal";
+
+interface ProjectGridProps {
+  projects: Project[];
+  moreHref?: string;
+}
 
 const summaries: Record<number, string> = {
   1: "Query MySQL and SQLite databases using natural language.",
@@ -13,7 +18,7 @@ const summaries: Record<number, string> = {
   7: "A Pinterest-style app with boards, pins, and personalized feeds.",
 };
 
-export default function ProjectGrid({ projects }: { projects: Project[] }) {
+export default function ProjectGrid({ projects, moreHref }: ProjectGridProps) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {projects.map((project) => (
@@ -24,15 +29,28 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 <h3 className="text-base font-bold leading-snug text-foreground">
                   {project.title}
                 </h3>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on GitHub`}
-                  className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <Github className="h-5 w-5" aria-hidden="true" />
-                </a>
+                <span className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} on GitHub`}
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Github className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open live ${project.title}`}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                  )}
+                </span>
               </div>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {summaries[project.id] ?? project.description}
@@ -51,14 +69,16 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
           </Reveal>
         </li>
       ))}
-      <li className="sm:col-span-2">
-        <Link
-          href="/projects"
-          className="inline-block text-sm font-normal text-foreground underline-offset-4 hover:underline"
-        >
-          All projects →
-        </Link>
-      </li>
+      {moreHref && (
+        <li className="sm:col-span-2">
+          <Link
+            href={moreHref}
+            className="inline-block text-sm font-normal text-foreground underline-offset-4 hover:underline"
+          >
+            All projects →
+          </Link>
+        </li>
+      )}
     </ul>
   );
 }

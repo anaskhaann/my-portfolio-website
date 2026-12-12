@@ -1,6 +1,6 @@
 import type { Project } from "@/types";
 import Reveal from "@/components/motion/Reveal";
-import ProjectList from "@/components/sections/ProjectList";
+import ProjectGrid from "@/components/sections/ProjectGrid";
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -27,7 +27,7 @@ export default function ProjectsSection({
             Projects
           </Title>
         </Reveal>
-        <ProjectList projects={projects} moreHref={moreHref} />
+        <ProjectGrid projects={projects} moreHref={moreHref} />
       </div>
     </section>
   );
