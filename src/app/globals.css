@@ -26,7 +26,7 @@
   --input: hsl(0 0% 88%);
   --ring: hsl(0 0% 20%);
   --radius: 0.5rem;
-  --space-section: 2.5rem;
+  --space-section: 1.25rem;
   --dk-background: #ffffff;
   --dk-foreground: #09090b;
   --dk-muted-foreground: #a1a1aa;
@@ -65,7 +65,7 @@
 
 @media (min-width: 48rem) {
   :root {
-    --space-section: 4rem;
+    --space-section: 1.75rem;
   }
 }
 
@@ -113,7 +113,7 @@
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
   --text-label--letter-spacing: 0.08em;
-  --container-content: 55rem;
+  --container-content: 46.5rem;
   --color-line: color-mix(in oklab, var(--border) 64%, var(--background));
   --color-dk-brick-shadow: var(--dk-brick-shadow);
   --color-dk-brick-highlight: var(--dk-brick-highlight);
@@ -183,27 +183,14 @@
   .glass-card {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    transition: all 0.25s ease;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease;
   }
 
   .glass-card:hover {
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--foreground) / 0.35);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
-  }
-
-  :root .glass-card {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  }
-
-  :root .glass-card:hover {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--foreground) / 0.35);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    border-color: hsl(var(--foreground) / 0.3);
   }
 }
 
