@@ -21,15 +21,8 @@ export const projects: Project[] = [
     id: 3,
     title: "Personal Portfolio",
     description:
-      "Built a fully responsive portfolio using React (TypeScript), Tailwind CSS, and Vite to showcase skills, projects, and experience. Integrated modern UI/UX features including dark/light mode, smooth scrolling (Lenis), and animations (GSAP, ScrollTrigger). Structured with reusable components and dynamic sections for scalability and maintainability.",
-    technologies: [
-      "HTML/CSS",
-      "TypeScript",
-      "React",
-      "Vite",
-      "GSAP",
-      "Framer Motion",
-    ],
+      "Built a responsive portfolio with Next.js, TypeScript, and Tailwind CSS to showcase skills, projects, and experience. Includes dark/light mode, smooth scrolling, accessible interactions, reusable components, and content-driven sections for scalability and maintainability.",
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
     githubUrl: "https://github.com/anaskhaann/my-portfolio-website",
     liveUrl: "https://anaskhaann.vercel.app/",
   },
