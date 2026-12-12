@@ -25,14 +25,12 @@ export default function AboutSection({
           </Title>
         </Reveal>
         <Reveal delay={0.05}>
-          <div className="rounded-xl border-border bg-card/30 p-4 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-foreground/40 hover:shadow-2xl glass-card">
-            <div className="max-w-none text-justify text-sm font-normal text-muted-foreground transition-colors duration-300">
-              {paragraphs.map((paragraph, i) => (
-                <p key={i} className="mb-2">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+          <div className="max-w-none text-base font-normal leading-relaxed text-muted-foreground">
+            {paragraphs.map((paragraph, i) => (
+              <p key={i} className="mb-4 last:mb-0">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </Reveal>
         {preview && (

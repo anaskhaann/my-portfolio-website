@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { profile } from "@/content/profile";
 import Reveal from "@/components/motion/Reveal";
@@ -6,9 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { CopyButton } from "@/components/copy-button";
 import RoleRotator from "@/components/motion/RoleRotator";
 
+const heroSocialOrder = ["GitHub", "LinkedIn", "Email"];
+
 export default function HeroSection() {
   return (
-    <section id="home" className="pb-section pt-16 md:pt-24">
+    <section id="home" className="pb-section pt-20 md:pt-28">
       <div className="mx-auto mb-8 w-full max-w-content px-4 sm:px-6 lg:px-8">
         <div className="flex flex-row items-center gap-4 lg:gap-6">
           <div className="flex-1 space-y-6 text-left">
@@ -25,40 +28,52 @@ export default function HeroSection() {
           </div>
 
           <Reveal delay={0.05}>
-            <div className="relative group">
-              <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-border shadow-2xl transition-all duration-300 ease-in-out group-hover:scale-105 md:h-36 md:w-36 lg:h-40 lg:w-40">
-                <Image
-                  src="/assets/pfp.webp"
-                  alt="Profile Photo"
-                  fill
-                  sizes="(max-width: 768px) 112px, 160px"
-                  data-intro-image
-                  className="object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                  priority
-                />
-                <div className="absolute inset-0 bg-muted/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-              </div>
-
-              <div className="absolute -top-6 -right-6 h-5 w-5 animate-pulse rounded-full bg-muted shadow-lg"></div>
-              <div className="absolute -bottom-6 -left-6 h-5 w-5 animate-bounce rounded-full bg-muted shadow-lg"></div>
-              <div className="absolute top-1/2 -left-8 h-4 w-4 animate-ping rounded-full bg-muted shadow-lg"></div>
+            <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-border">
+              <Image
+                src="/assets/pfp.webp"
+                alt="Profile photo of Mohd Anas"
+                fill
+                sizes="112px"
+                data-intro-image
+                className="object-cover"
+                priority
+              />
             </div>
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-2 max-w-2xl text-base font-normal leading-relaxed text-black sm:text-lg lg:mx-0 lg:text-xl dark:text-white">
-            I Build what I love and love what I Built. I am Good at What I Do.
+          <p className="mt-2 max-w-xl text-base font-normal leading-relaxed text-muted-foreground sm:text-lg">
+            I build AI-powered applications, machine learning systems, and
+            full-stack web experiences.
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{profile.availability}</Badge>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {heroSocialOrder.map((name) => {
+              const social = siteConfig.socials.find((item) => item.name === name);
+              if (!social) return null;
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {social.name}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              );
+            })}
             <CopyButton
               text={siteConfig.email}
               size="sm"
               aria-label="Copy email"
-              className="h-6 px-2 text-xs"
+              className="h-7 px-2 text-xs"
             >
               Copy email
             </CopyButton>
+            {profile.availability.toLowerCase() !== "unavailable" && (
+              <Badge variant="secondary">{profile.availability}</Badge>
+            )}
           </div>
         </Reveal>
       </div>

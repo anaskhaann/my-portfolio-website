@@ -13,14 +13,11 @@ export default function ExperienceList() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col">
       {experiences.map((item) => {
         const expanded = expandedId === item.id;
         return (
-          <li
-            key={item.id}
-            className="rounded-xl border border-border bg-card/30 px-4 py-3"
-          >
+          <li key={item.id} className="border-b border-border py-4 last:border-b-0">
             <button
               type="button"
               aria-expanded={expanded}
@@ -30,16 +27,14 @@ export default function ExperienceList() {
             >
               <span>
                 <span className="block font-bold text-foreground">
-                  {item.title}
+                  {item.company}
                 </span>
                 <span className="mt-0.5 block text-sm text-muted-foreground">
-                  {item.company} · {item.duration}
+                  {item.title} · {item.duration}
                 </span>
               </span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 ${
-                  expanded ? "rotate-180" : ""
-                }`}
+                className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
               />
             </button>
             {expanded && (
@@ -47,7 +42,7 @@ export default function ExperienceList() {
                 id={`experience-panel-${item.id}`}
                 className="animate-fade-in"
               >
-                <p className="mt-2 text-justify text-sm font-normal leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
                 <ul className="mt-2 flex flex-wrap gap-2">

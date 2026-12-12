@@ -2,7 +2,7 @@ import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Mohd Anas",
-  role: ["Full Stack - AI Engineer"],
+  role: ["AI/ML Engineer", "Data Scientist", "Frontend Developer"],
   url: "https://anaskhaann.vercel.app",
   description:
     "Mohd Anas — AI/ML Engineer building intelligent, scalable software.",
