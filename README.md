@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the repository for my personal portfolio website. This project is a modern, fully responsive single-page application designed to showcase my skills, projects, and professional journey. It's built with a focus on performance, aesthetics, and a high-quality user experience.
+Welcome to my personal portfolio — a fast, accessible, content-driven site showcasing my projects, experience, and skills.
 
 **Live:** [anaskhaann.vercel.app](https://anaskhaann.vercel.app/)
 
@@ -10,121 +10,102 @@ Welcome to the repository for my personal portfolio website. This project is a m
 
 ## ✨ Key Features
 
-- **Modern & Responsive Design**: A clean, elegant UI built with Tailwind CSS that looks great on all devices.
-- **Dark & Light Modes**: User-selectable theme to suit different lighting conditions and preferences.
-- **Engaging Animations**: Smooth, performant animations powered by GSAP and ScrollTrigger to bring the content to life.
-- **Custom Cursor Follower**: An interactive cursor effect that enhances user engagement.
-- **Dynamic Content**: Sections for projects, experience, and skills are dynamically rendered from a central data source.
-- **Smooth Scrolling**: Fluid navigation implemented with Lenis for an enhanced browsing experience.
+- **Multi-page App Router site** — Home, About, Experience & Education, and Projects, each with its own title, description, and Open Graph metadata.
+- **Dark & Light Themes** — animated icon toggle with a view-transition reveal.
+- **Greeting Loader** — the multilingual "Hello" cycler, gated on real readiness (fonts + hero image).
+- **Custom Cursor** — dot, hover-expanding ring, and a short fading trail (fine-pointer devices only, disabled under reduced motion).
+- **Command Palette** — `⌘K` / `Ctrl+K` page search.
+- **Role Rotator** — typewriter loop through my roles in the hero.
+- **Content-Driven** — all copy lives in `src/content/*`; components are pure presenters.
 
 ---
 
-## 🛠️ Tech Stack & Rationale
+## 🛠️ Tech Stack
 
-This project leverages a modern frontend stack to achieve a high-quality, maintainable, and performant website.
-
-| Technology                                        | Purpose                                                                                       |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **[React](https://react.dev/)**                   | A powerful library for building component-based user interfaces.                              |
-| **[TypeScript](https://www.typescriptlang.org/)** | Provides static typing to enhance code quality and developer experience.                      |
-| **[Vite](https://vitejs.dev/)**                   | A next-generation build tool that offers a significantly faster development experience.       |
-| **[Tailwind CSS](https://tailwindcss.com/)**      | A utility-first CSS framework for rapidly building custom designs without leaving your HTML.  |
-| **[GSAP](https://gsap.com/)**                     | The GreenSock Animation Platform, used for creating high-performance, interactive animations. |
-| **[Lenis](https://lenis.studio/)**                | Provides a smooth scrolling experience that enhances the overall feel of the site.            |
-| **[Shadcn/ui](https://ui.shadcn.com/)**           | A collection of beautifully designed, accessible, and reusable components.                    |
-| **[Lucide React](https://lucide.dev/)**           | A comprehensive library of clean and consistent icons.                                        |
+| Technology                                            | Purpose                                        |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| **[Next.js](https://nextjs.org/)** (App Router)       | Routing, metadata, sitemap, OG images          |
+| **[React](https://react.dev/)** 19                    | Component-based UI                             |
+| **[TypeScript](https://www.typescriptlang.org/)**     | Static typing                                  |
+| **[Tailwind CSS](https://tailwindcss.com/)** v4       | Utility-first styling via CSS config (`@theme`) |
+| **[Motion](https://motion.dev/)**                     | Reveal and page-transition animations          |
+| **[Lenis](https://lenis.studio/)**                    | Smooth scrolling (paused while the palette is open) |
+| **[Radix UI](https://www.radix-ui.com/)** primitives  | Dialog, sheet, tooltip, dropdown foundations   |
+| **[cmdk](https://cmdk.paco.me/)**                     | Command palette                                |
+| **[next-themes](https://github.com/pacocoursey/next-themes)** | Theme provider                            |
+| **[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible)** | Self-hosted via `next/font/google` |
+| **[Lucide](https://lucide.dev/)**                     | Icons                                          |
 
 ---
 
 ## 🚀 Getting Started
 
-To get a local copy up and running, follow these simple steps.
-
 ### Prerequisites
 
-Make sure you have [Bun](https://bun.sh/) installed on your machine.
+[Bun](https://bun.sh/) (this repo uses `bun.lock`).
 
-### Installation
-
-1.  Clone the repository:
-    ```sh
-    git clone https://github.com/anaskhaann/my-portfolio-website.git
-    ```
-2.  Navigate to the project directory:
-    ```sh
-    cd my-portfolio-website
-    ```
-3.  Install packages:
-    ```sh
-    bun install
-    ```
-
-### Running the Development Server
-
-To start the development server, run the following command. This will open the project in your default browser at `http://localhost:8080`.
+### Run locally
 
 ```sh
-bun run dev
+bun install
+bun run dev        # http://localhost:3000
 ```
 
-### Building for Production
-
-To create a production-ready build of the application, run:
+### Production build
 
 ```sh
-bun run build
+bun run build      # outputs to .next/
+bun run start      # serves the production build
+bunx tsc --noEmit  # typecheck
 ```
 
-This will create a `dist` folder with the optimized and minified files ready for deployment.
+Deployed on **Vercel** (Next.js preset, Bun install). No environment variables required.
 
 ---
 
 ## 📂 Project Structure
 
-The project is organized with a focus on modularity and scalability.
-
 ```
 my-portfolio-website/
-├── public/                # Static assets (images, fonts, icons)
+├── public/
+│   ├── assets/            # profile photo, skill icons
+│   └── llms.txt           # curated summary for AI agents/LLMs
 ├── src/
-│   ├── components/        # Reusable React components
-│   │   ├── layout/        # Structural components (AppLayout, Navigation)
-│   │   ├── sections/      # Major page sections (Hero, About, Projects)
-│   │   └── ui/            # Base UI components from Shadcn/ui
-│   ├── data/              # Portfolio data (experience, projects, skills)
-│   ├── hooks/             # Custom React hooks for shared logic
-│   ├── lib/               # Utility functions
-│   ├── pages/             # Main page component
-│   ├── providers/         # Global context providers (Theme, Lenis)
-│   ├── styles/            # Global CSS and font styles
-│   ├── types.ts           # TypeScript type definitions
-│   ├── App.tsx            # Root component with providers
-│   └── main.tsx           # Application entry point
-├── eslint.config.js      # ESLint configuration
-├── tailwind.config.ts     # Tailwind CSS configuration
-├── tsconfig.json          # TypeScript configuration
-└── vite.config.ts         # Vite configuration
+│   ├── app/               # App Router: /, /about, /experience, /projects
+│   │   ├── layout.tsx     # providers, header/footer, OG metadata
+│   │   ├── sitemap.ts · robots.ts · opengraph-image.tsx
+│   │   └── globals.css    # Tailwind v4 tokens + utilities
+│   ├── components/
+│   │   ├── layout/        # SiteHeader, SiteFooter
+│   │   ├── sections/      # Hero, About, Experience, Projects, Skills
+│   │   ├── motion/        # IntroGate, cursor, reveals, role rotator
+│   │   ├── command/       # ⌘K palette
+│   │   ├── daikanoid/     # 404 mini-game
+│   │   └── ui/            # shadcn-based primitives
+│   ├── content/           # site, profile, projects, experience, education, skills
+│   ├── lib/               # cn(), seo helpers, palette bridge
+│   └── types.ts
+├── next.config.ts
+├── postcss.config.mjs
+└── tsconfig.json
 ```
 
 ---
 
-## 🙏 Attribution & Credits
+## 🙏 Attribution
 
-This project was made possible by the following open-source libraries and tools:
-
-- **UI Components**: [Shadcn/ui](https://ui.shadcn.com/)
-- **Animations**: [GSAP](https://gsap.com/)
-- **Smooth Scrolling**: [Lenis](https://lenis.studio/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-
-A special thank you to the creators and maintainers of these amazing projects.
+- **UI primitives:** [Radix UI](https://www.radix-ui.com/) · [shadcn/ui](https://ui.shadcn.com/)
+- **Animation:** [Motion](https://motion.dev/)
+- **Smooth scroll:** [Lenis](https://lenis.studio/)
+- **Icons:** [Lucide](https://lucide.dev/)
+- **Reference designs:** [chanhdai.com](https://chanhdai.com), [portfolio-magicui](https://portfolio-magicui.vercel.app), [ramx.in](https://ramx.in)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+MIT — see [LICENSE](./LICENSE).
 
 ---
 
-**Made with ❤️ By Mohd Anas**
+**Made with ❤️ by Mohd Anas**

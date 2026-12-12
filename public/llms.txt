@@ -4,8 +4,8 @@
 
 ## About
 
-- [About](https://anaskhaann.vercel.app/about): background, skills, and tools
-- [Experience & Education](https://anaskhaann.vercel.app/experience): work history (Front End Developer Intern at Farsoft Infotech; ML & Data Science Intern at PHN Technology) and education (B.E. in Artificial Intelligence and Data Science, RCOE Mumbai, 2021–2025)
+- [About](https://anas.is-a.dev/about): background, skills, and tools
+- [Experience & Education](https://anas.is-a.dev/experience): work history (Front End Developer Intern at Farsoft Infotech; ML & Data Science Intern at PHN Technology) and education (B.E. in Artificial Intelligence and Data Science, RCOE Mumbai, 2021–2025)
 
 ## Projects
 

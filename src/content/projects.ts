@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "Built a responsive portfolio with Next.js, TypeScript, and Tailwind CSS to showcase skills, projects, and experience. Includes dark/light mode, smooth scrolling, accessible interactions, reusable components, and content-driven sections for scalability and maintainability.",
     technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
     githubUrl: "https://github.com/anaskhaann/my-portfolio-website",
-    liveUrl: "https://anaskhaann.vercel.app/",
+    liveUrl: "https://anas.is-a.dev/",
   },
   {
     id: 4,
