@@ -48,9 +48,7 @@ export default function ProjectList({ projects, moreHref }: ProjectListProps) {
                     {project.title}
                   </h3>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
-                      expanded ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
                   />
                 </button>
                 <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -60,7 +58,7 @@ export default function ProjectList({ projects, moreHref }: ProjectListProps) {
                     rel="noopener noreferrer"
                     className={cn(
                       buttonVariants({ size: "sm", variant: "outline" }),
-                      "h-6 border-border bg-secondary px-2 text-xs text-foreground transition-all duration-300 hover:border-foreground/50 hover:bg-muted"
+                      "h-6 border-border bg-secondary px-2 text-xs text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-muted"
                     )}
                   >
                     <Github className="mr-1 h-4 w-4" />
@@ -73,10 +71,10 @@ export default function ProjectList({ projects, moreHref }: ProjectListProps) {
                       rel="noopener noreferrer"
                       className={cn(
                         buttonVariants({ size: "sm", variant: "outline" }),
-                        "h-6 border-border bg-secondary px-2 text-xs text-foreground transition-all duration-300 hover:border-foreground/50 hover:bg-muted"
-                      )}
-                    >
-                      <ExternalLink className="mr-1 h-4 w-4" />
+                      "h-6 border-border bg-secondary px-2 text-xs text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-muted"
+                    )}
+                  >
+                    <ExternalLink className="mr-1 h-4 w-4" />
                       Live
                     </a>
                   )}
@@ -86,14 +84,14 @@ export default function ProjectList({ projects, moreHref }: ProjectListProps) {
                     id={`project-panel-${project.id}`}
                     className="animate-fade-in"
                   >
-                    <p className="mb-2 text-justify text-sm font-normal leading-relaxed text-muted-foreground transition-colors duration-300">
+                    <p className="mb-2 text-sm font-normal leading-relaxed text-muted-foreground">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg border border-border bg-secondary px-2 py-1 text-xs text-foreground/80 transition-all duration-300 hover:scale-105"
+                          className="rounded-lg border border-border bg-secondary px-2 py-1 text-xs text-foreground/80"
                         >
                           {tech}
                         </span>
@@ -111,7 +109,7 @@ export default function ProjectList({ projects, moreHref }: ProjectListProps) {
           <Button
             size="lg"
             variant="outline"
-            className="border-border bg-secondary text-foreground transition-all duration-300 hover:border-foreground/50 hover:bg-muted"
+            className="border-border bg-secondary text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-muted"
             onClick={() => setShowAll((prev) => !prev)}
           >
             {showAll ? "Show Less" : "View More"}

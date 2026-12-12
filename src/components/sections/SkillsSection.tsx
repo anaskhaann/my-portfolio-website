@@ -23,17 +23,17 @@ export default function SkillsSection() {
                 {category.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="glass-card group relative flex cursor-pointer items-center justify-center rounded-lg border-border bg-card/30 px-4 py-2 shadow-lg backdrop-blur-md transition-all duration-150 hover:scale-110 hover:border-foreground/40 hover:shadow-xl"
+                    className="flex items-center gap-2 rounded-lg border border-border bg-card/20 px-3 py-1.5 transition-colors duration-150 hover:border-foreground/30 hover:bg-muted/60"
                   >
                     <Image
                       src={skill.icon}
-                      alt={skill.name}
-                      width={20}
-                      height={20}
+                      alt=""
+                      width={16}
+                      height={16}
                       loading="lazy"
-                      className="absolute inset-0 m-auto object-contain opacity-0 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100"
+                      className="h-4 w-4 object-contain"
                     />
-                    <span className="font-normal text-foreground transition-opacity duration-100 group-hover:opacity-0">
+                    <span className="text-sm font-normal text-foreground">
                       {skill.name}
                     </span>
                   </div>

@@ -21,9 +21,9 @@ export default function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.name}
-                className="group transition-transform duration-300 hover:scale-110"
+                className="group transition-transform duration-150 hover:scale-105 active:scale-95"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary shadow-lg transition-all duration-300 group-hover:shadow-xl hover:bg-muted">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary transition-colors duration-150 hover:bg-muted">
                   <Icon className="h-5 w-5 text-foreground" />
                 </div>
               </a>

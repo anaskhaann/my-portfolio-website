@@ -40,7 +40,7 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       theme={resolvedTheme === "dark" ? "dark" : "light"}
       onThemeChange={(t) => setTheme(t)}
       variant="circle"
-      duration={400}
+      duration={300}
       aria-label="Toggle theme"
       className={`rounded-full border border-border bg-secondary p-2 transition-all duration-300 hover:bg-muted ${className}`}
     />
@@ -69,10 +69,10 @@ export default function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="group relative text-foreground/80 transition-colors duration-300 hover:text-foreground"
+              className="group relative text-foreground/80 transition-colors duration-150 hover:text-foreground"
             >
               {item.name}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-foreground/40 transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-foreground/40 transition-transform duration-150 group-hover:scale-x-100" />
             </Link>
           ))}
           <CommandMenu />
@@ -80,7 +80,7 @@ export default function SiteHeader() {
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-md border-0 bg-foreground px-4 py-2 text-sm font-normal text-background shadow-lg transition-all duration-300 hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-md border-0 bg-foreground px-4 py-2 text-sm font-normal text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
           >
             <Download className="h-4 w-4" />
             Resume
