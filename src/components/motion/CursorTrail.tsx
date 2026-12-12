@@ -8,8 +8,8 @@ interface TrailPoint {
   t: number;
 }
 
-const TRAIL_MS = 350;
-const MAX_POINTS = 24;
+const TRAIL_MS = 150;
+const MAX_POINTS = 8;
 
 /**
  * Canvas particle trail behind the pointer: recent positions render as
@@ -28,6 +28,7 @@ export default function CursorTrail() {
 
     const points: TrailPoint[] = [];
     let rafId = 0;
+    let scheduled = false;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -44,10 +45,15 @@ export default function CursorTrail() {
       if (e.pointerType === "touch") return;
       points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
       if (points.length > MAX_POINTS) points.splice(0, points.length - MAX_POINTS);
+      if (!scheduled) {
+        scheduled = true;
+        rafId = requestAnimationFrame(tick);
+      }
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
     const tick = (now: number) => {
+      scheduled = false;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       while (points.length > 0 && now - points[0].t > TRAIL_MS) points.shift();
       const n = points.length;
@@ -57,15 +63,17 @@ export default function CursorTrail() {
         // Skip the freshest point: the head dot covers it.
         if (i === n - 1) continue;
         const k = 1 - age;
-        const radius = 1 + 4 * k * (i / n);
+        const radius = 1 + 3 * k * (i / n);
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(130, 130, 130, ${(0.45 * k).toFixed(3)})`;
+        ctx.fillStyle = `rgba(130, 130, 130, ${(0.4 * k).toFixed(3)})`;
         ctx.fill();
       }
-      rafId = requestAnimationFrame(tick);
+      if (points.length > 1) {
+        scheduled = true;
+        rafId = requestAnimationFrame(tick);
+      }
     };
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);

@@ -111,14 +111,15 @@ export default function IntroGate({
           animate={leaving ? { y: "-100%" } : { y: "0%" }}
           transition={{ duration: EXIT_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="flex items-center text-5xl font-bold text-foreground md:text-6xl">
-            <AnimatePresence mode="wait">
+          <div className="relative flex h-[1.2em] items-center justify-center overflow-hidden text-center text-5xl font-bold text-foreground md:text-6xl">
+            <AnimatePresence initial={false}>
               <motion.p
                 key={index}
-                initial={{ opacity: 0, y: 12 }}
+                className="absolute inset-x-0"
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.12, ease: "easeOut" }}
               >
                 {GREETINGS[index]}
               </motion.p>

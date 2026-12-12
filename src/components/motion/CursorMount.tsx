@@ -21,7 +21,7 @@ export default function CursorMount() {
 
   return (
     <div aria-hidden="true">
-      <SmoothCursor cursor={<span className="block size-2 rounded-full bg-foreground" />} />
+      <SmoothCursor cursor={<span className="block size-1.5 rounded-full bg-foreground" />} />
       <CursorRing />
       <CursorTrail />
     </div>

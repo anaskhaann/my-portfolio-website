@@ -10,7 +10,7 @@ interface RevealProps {
   y?: number;
 }
 
-export default function Reveal({ children, delay = 0, y = 12 }: RevealProps) {
+export default function Reveal({ children, delay = 0, y = 6 }: RevealProps) {
   const reduce = useReducedMotion();
   if (reduce) return <>{children}</>;
   return (
@@ -18,7 +18,7 @@ export default function Reveal({ children, delay = 0, y = 12 }: RevealProps) {
       delay={delay}
       offset={y}
       direction="up"
-      duration={0.35}
+      duration={0.22}
       blur="0px"
       inViewMargin="-80px"
     >

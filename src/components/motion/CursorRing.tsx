@@ -31,7 +31,7 @@ export default function CursorRing() {
       targetX = e.clientX;
       targetY = e.clientY;
       const target = e.target as HTMLElement | null;
-      targetScale = target?.closest(HOVER_SELECTOR) ? 1.7 : 1;
+      targetScale = target?.closest(HOVER_SELECTOR) ? 1.5 : 1;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
@@ -54,7 +54,7 @@ export default function CursorRing() {
     <div
       ref={ringRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[98] size-7 rounded-full border border-foreground/40"
+      className="pointer-events-none fixed left-0 top-0 z-[98] size-6 rounded-full border border-foreground/35"
     />
   );
 }
