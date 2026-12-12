@@ -42,9 +42,13 @@ export default function ExperienceList() {
                 id={`experience-panel-${item.id}`}
                 className="animate-fade-in"
               >
-                <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
+                <div className="mt-3 space-y-3 text-sm font-normal leading-relaxed text-muted-foreground">
+                  {item.description
+                    .split(/\n\s*\n/)
+                    .map((paragraph, i) => (
+                      <p key={i}>{paragraph.trim()}</p>
+                    ))}
+                </div>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {item.technologies.map((tech) => (
                     <li
