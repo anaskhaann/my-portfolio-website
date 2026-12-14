@@ -27,7 +27,7 @@ export default function Home() {
               Selected projects
             </h2>
           </Reveal>
-          <ProjectGrid projects={projects.slice(0, 4)} />
+          <ProjectGrid projects={projects.slice(0, 4)} moreHref="/projects" />
         </div>
       </section>
       <SkillsSection />
