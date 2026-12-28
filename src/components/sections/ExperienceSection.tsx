@@ -1,4 +1,4 @@
-import EducationList from "@/components/sections/EducationList";
+import { education } from "@/content/education";
 import ExperienceList from "@/components/sections/ExperienceList";
 
 function Subheading({ children }: { children: string }) {
@@ -27,10 +27,20 @@ export default function ExperienceSection({
           Experience & Education
         </Title>
         <Subheading>Experience</Subheading>
-        <ExperienceList />
+        <ExperienceList expandAll={pageTitle} />
         <div className="mt-10">
           <Subheading>Education</Subheading>
-          <EducationList />
+          <ul className="flex flex-col gap-4">
+            {education.map((item) => (
+              <li key={item.id} className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
+                <div>
+                  <p className="font-bold text-foreground">{item.degree}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
+                </div>
+                <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{item.duration}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

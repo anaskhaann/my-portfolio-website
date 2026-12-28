@@ -165,18 +165,30 @@
 
 /* Essential animations and effects (carried over 1:1 for Phase 1 parity) */
 @layer components {
-  .animate-fade-in {
-    animation: fadeIn 0.2s ease-out forwards;
+  .disclosure > summary {
+    cursor: pointer;
+    list-style: none;
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .disclosure::details-content {
+        interpolate-size: allow-keywords;
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: height 220ms ease-out, opacity 180ms ease-out,
+          content-visibility 220ms allow-discrete;
+      }
+
+      .disclosure[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
     }
   }
 
