@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export default function AboutPage() {
   return (
     <div className="pt-16">
-      <AboutSection pageTitle />
+      <AboutSection />
       <SkillsSection />
     </div>
   );

@@ -2,15 +2,9 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 import Reveal from "@/components/motion/Reveal";
 
-export default function AboutSection({
-  preview = false,
-  pageTitle = false,
-}: {
-  preview?: boolean;
-  pageTitle?: boolean;
-}) {
+export default function AboutSection({ preview = false }: { preview?: boolean }) {
   const paragraphs = preview ? profile.bio.slice(0, 1) : profile.bio;
-  const Title = pageTitle ? "h1" : "h2";
+  const Title = preview ? "h2" : "h1";
 
   return (
     <section id="about" className="py-section">
@@ -18,7 +12,7 @@ export default function AboutSection({
         <Reveal>
           <Title
             className={`mb-8 font-bold text-foreground ${
-              pageTitle ? "text-h1" : "text-h2"
+              preview ? "text-h2" : "text-h1"
             }`}
           >
             About Me

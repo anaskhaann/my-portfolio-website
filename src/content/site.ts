@@ -1,5 +1,11 @@
 import type { SiteConfig } from "@/types";
 
+const github = { name: "GitHub", href: "https://github.com/anaskhaann" };
+const linkedin = { name: "LinkedIn", href: "https://www.linkedin.com/in/kanas/" };
+const email = { name: "Email", href: "mailto:anaskhaann.work@gmail.com" };
+
+export const heroSocials = [github, linkedin, email];
+
 export const siteConfig: SiteConfig = {
   name: "Mohd Anas",
   role: [
@@ -20,9 +26,9 @@ export const siteConfig: SiteConfig = {
     { name: "Projects", href: "/projects" },
   ],
   socials: [
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/kanas/" },
-    { name: "GitHub", href: "https://github.com/anaskhaann" },
-    { name: "Email", href: "mailto:anaskhaann.work@gmail.com" },
+    linkedin,
+    github,
+    email,
     { name: "Instagram", href: "https://www.instagram.com/khan._.anas/" },
     { name: "Telegram", href: "https://t.me/anaskhaann" },
   ],

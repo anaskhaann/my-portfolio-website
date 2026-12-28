@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/content/site";
+import { heroSocials, siteConfig } from "@/content/site";
 import Reveal from "@/components/motion/Reveal";
 import RoleRotator from "@/components/motion/RoleRotator";
-
-const heroSocialOrder = ["GitHub", "LinkedIn", "Email"];
 
 export default function HeroSection() {
   return (
@@ -44,15 +42,14 @@ export default function HeroSection() {
             full-stack web experiences.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            {heroSocialOrder.map((name) => {
-              const social = siteConfig.socials.find((item) => item.name === name);
-              if (!social) return null;
+            {heroSocials.map((social) => {
+              const external = social.href.startsWith("http");
               return (
                 <a
                   key={social.name}
                   href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
                   className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {social.name}
