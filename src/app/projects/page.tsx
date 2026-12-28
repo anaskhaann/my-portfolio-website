@@ -1,5 +1,4 @@
 import { routeMetadata } from "@/lib/seo";
-import { projects } from "@/content/projects";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 
 export const metadata = routeMetadata(
@@ -11,7 +10,7 @@ export const metadata = routeMetadata(
 export default function ProjectsPage() {
   return (
     <div className="pt-16">
-      <ProjectsSection projects={projects} pageTitle />
+      <ProjectsSection />
     </div>
   );
 }
