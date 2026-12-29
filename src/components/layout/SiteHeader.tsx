@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { ArrowUpRight, ChevronDown, Download, LayoutDashboard, Menu, PencilRuler, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Download, LayoutDashboard, Menu, PencilRuler } from "lucide-react";
 import { Collapsible, DropdownMenu } from "radix-ui";
 import { extras, siteConfig } from "@/content/site";
-import { openPalette } from "@/lib/palette";
-import CommandMenu from "@/components/command/CommandMenu";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import {
   Sheet,
@@ -105,7 +103,7 @@ export default function SiteHeader() {
           /A\
         </Link>
         <nav
-          className="hidden items-center gap-3 font-normal md:flex"
+          className="hidden items-center gap-6 font-normal md:flex"
           aria-label="Primary"
         >
           {siteConfig.navigation.map((item) => (
@@ -119,7 +117,6 @@ export default function SiteHeader() {
               <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-foreground/40 transition-transform duration-150 group-hover:scale-x-100" />
             </Link>
           ))}
-          <CommandMenu />
           <DropdownMenu.Root modal={false}>
             <DropdownMenu.Trigger className="group inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-mono text-sm hover:bg-muted data-[state=open]:bg-muted">
               {extrasLabel}
@@ -178,19 +175,6 @@ export default function SiteHeader() {
                     </Link>
                   </SheetClose>
                 ))}
-                <SheetClose asChild>
-                  <button
-                    type="button"
-                    onClick={openPalette}
-                    className="flex items-center gap-2 rounded-md px-3 py-2 font-normal text-foreground/80 hover:bg-muted hover:text-foreground"
-                  >
-                    <Search className="h-4 w-4" />
-                    Search
-                    <kbd className="rounded border border-border bg-background px-1 font-mono text-[10px]">
-                      ⌘K
-                    </kbd>
-                  </button>
-                </SheetClose>
                 <Collapsible.Root className="font-mono">
                   <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md px-3 py-2 hover:bg-muted">
                     {extrasLabel}

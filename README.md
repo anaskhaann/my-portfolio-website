@@ -14,7 +14,7 @@ Welcome to my personal portfolio — a fast, accessible, content-driven site sho
 - **Dark & Light Themes** — animated icon toggle with a view-transition reveal.
 - **Greeting Loader** — the multilingual "Hello" cycler, gated on real readiness (fonts + hero image).
 - **Custom Cursor** — dot, hover-expanding ring, and a short fading trail (fine-pointer devices only, disabled under reduced motion).
-- **Command Palette** — `⌘K` / `Ctrl+K` page search.
+- **Extras** — quick links to self-hosted tools on desktop and mobile.
 - **Role Rotator** — typewriter loop through my roles in the hero.
 - **Content-Driven** — all copy lives in `src/content/*`; components are pure presenters.
 
@@ -29,9 +29,8 @@ Welcome to my personal portfolio — a fast, accessible, content-driven site sho
 | **[TypeScript](https://www.typescriptlang.org/)**     | Static typing                                  |
 | **[Tailwind CSS](https://tailwindcss.com/)** v4       | Utility-first styling via CSS config (`@theme`) |
 | **[Motion](https://motion.dev/)**                     | Reveal and page-transition animations          |
-| **[Lenis](https://lenis.studio/)**                    | Smooth scrolling (paused while the palette is open) |
+| **[Lenis](https://lenis.studio/)**                    | Smooth scrolling                               |
 | **[Radix UI](https://www.radix-ui.com/)** primitives  | Dialog, sheet, tooltip, dropdown foundations   |
-| **[cmdk](https://cmdk.paco.me/)**                     | Command palette                                |
 | **[next-themes](https://github.com/pacocoursey/next-themes)** | Theme provider                            |
 | **[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible)** | Self-hosted via `next/font/google` |
 | **[Lucide](https://lucide.dev/)**                     | Icons                                          |
@@ -79,11 +78,10 @@ my-portfolio-website/
 │   │   ├── layout/        # SiteHeader, SiteFooter
 │   │   ├── sections/      # Hero, About, Experience, Projects, Skills
 │   │   ├── motion/        # IntroGate, cursor, reveals, role rotator
-│   │   ├── command/       # ⌘K palette
 │   │   ├── daikanoid/     # 404 mini-game
 │   │   └── ui/            # shadcn-based primitives
 │   ├── content/           # site, profile, projects, experience, education, skills
-│   ├── lib/               # cn(), seo helpers, palette bridge
+│   ├── lib/               # cn(), seo helpers
 │   └── types.ts
 ├── next.config.ts
 ├── postcss.config.mjs
