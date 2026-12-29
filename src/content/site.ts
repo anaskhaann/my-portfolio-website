@@ -6,6 +6,19 @@ const email = { name: "Email", href: "mailto:anaskhaann.work@gmail.com" };
 
 export const heroSocials = [github, linkedin, email];
 
+export const extras = [
+  {
+    name: "Glance",
+    description: "Personal dashboard",
+    href: "https://glance.anaskhan.tech",
+  },
+  {
+    name: "Excalidraw",
+    description: "Virtual whiteboard",
+    href: "https://draw.anaskhan.tech",
+  },
+];
+
 export const siteConfig: SiteConfig = {
   name: "Mohd Anas",
   role: [

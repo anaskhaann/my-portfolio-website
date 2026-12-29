@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Menu, Download, Search } from "lucide-react";
-import { siteConfig } from "@/content/site";
+import { ArrowUpRight, ChevronDown, Download, LayoutDashboard, Menu, PencilRuler, Search } from "lucide-react";
+import { Collapsible, DropdownMenu } from "radix-ui";
+import { extras, siteConfig } from "@/content/site";
 import { openPalette } from "@/lib/palette";
 import CommandMenu from "@/components/command/CommandMenu";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
@@ -47,6 +48,49 @@ function ThemeToggle({ className = "" }: { className?: string }) {
   );
 }
 
+const extraIcons: Record<string, typeof LayoutDashboard> = {
+  Glance: LayoutDashboard,
+  Excalidraw: PencilRuler,
+};
+
+function ExtraLinks({ mobile = false }: { mobile?: boolean }) {
+  const Item = mobile ? SheetClose : DropdownMenu.Item;
+  return (
+    <>
+      <p className="px-3 py-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+        Self-hosted
+      </p>
+      {extras.map(({ name, href, description }) => {
+        const Icon = extraIcons[name];
+        return (
+          <Item key={href} asChild>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-md px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted data-highlighted:bg-muted"
+            >
+              {Icon && <Icon className="size-4" />}
+              <span>
+                {name}
+                <span className="block text-xs text-muted-foreground">{description}</span>
+              </span>
+              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+            </a>
+          </Item>
+        );
+      })}
+    </>
+  );
+}
+
+const extrasLabel = (
+  <>
+    Extras
+    <ChevronDown className="size-4 motion-safe:transition-transform motion-safe:duration-150 group-data-[state=open]:rotate-180" />
+  </>
+);
+
 export default function SiteHeader() {
   const pathname = usePathname();
 
@@ -55,13 +99,13 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-content items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="cursor-pointer text-3xl font-bold tracking-wide text-foreground"
+          className="shrink-0 cursor-pointer whitespace-nowrap text-3xl font-bold tracking-wide text-foreground"
           aria-label="Mohd Anas — home (/A\)"
         >
           /A\
         </Link>
         <nav
-          className="hidden items-center space-x-6 font-normal md:flex"
+          className="hidden items-center gap-3 font-normal md:flex"
           aria-label="Primary"
         >
           {siteConfig.navigation.map((item) => (
@@ -76,6 +120,20 @@ export default function SiteHeader() {
             </Link>
           ))}
           <CommandMenu />
+          <DropdownMenu.Root modal={false}>
+            <DropdownMenu.Trigger className="group inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-mono text-sm hover:bg-muted data-[state=open]:bg-muted">
+              {extrasLabel}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                align="end"
+                sideOffset={8}
+                className="z-50 w-68 origin-top-right rounded-xl border border-border bg-background p-1.5 font-mono text-foreground shadow-md motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-97 motion-safe:duration-[160ms]"
+              >
+                <ExtraLinks />
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
           <a
             href={siteConfig.resumeUrl}
             target="_blank"
@@ -133,6 +191,14 @@ export default function SiteHeader() {
                     </kbd>
                   </button>
                 </SheetClose>
+                <Collapsible.Root className="font-mono">
+                  <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md px-3 py-2 hover:bg-muted">
+                    {extrasLabel}
+                  </Collapsible.Trigger>
+                  <Collapsible.Content>
+                    <ExtraLinks mobile />
+                  </Collapsible.Content>
+                </Collapsible.Root>
                 <a
                   href={siteConfig.resumeUrl}
                   target="_blank"
